@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sydney → Istanbul Family Flight Tracker</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #f7f7f5;
+    color: #1a1a1a;
+    padding: 28px 32px 48px;
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: #6b6b6b; font-size: 13px; margin: 0 0 24px; }
+  .meta {
+    display: flex; gap: 18px; flex-wrap: wrap;
+    font-size: 12.5px; color: #6b6b6b; margin-bottom: 24px;
+  }
+  .meta span b { color: #1a1a1a; font-weight: 600; }
+  .best-card {
+    background: linear-gradient(135deg, #1a4d3e, #276350);
+    color: #fff;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+  }
+  .best-card .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.75; margin-bottom: 6px; }
+  .best-card .price { font-size: 32px; font-weight: 700; }
+  .best-card .route { font-size: 13.5px; opacity: 0.9; margin-top: 4px; }
+  .best-card .tag {
+    background: rgba(255,255,255,0.15); border-radius: 20px; padding: 6px 14px; font-size: 12.5px;
+  }
+  .term-block { margin-bottom: 30px; }
+  .term-header {
+    display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px;
+  }
+  .term-header h2 { font-size: 15px; margin: 0; }
+  .term-header .dates { font-size: 12.5px; color: #6b6b6b; }
+  table {
+    width: 100%; border-collapse: collapse; background: #fff;
+    border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    font-size: 13px;
+  }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #eee; }
+  th { background: #fafaf8; font-weight: 600; color: #555; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.03em; }
+  tr:last-child td { border-bottom: none; }
+  tr.cheapest { background: #eefaf2; }
+  tr.unavailable td { color: #999; }
+  .price-cell { font-weight: 700; font-size: 14px; }
+  .badge {
+    display: inline-block; font-size: 10.5px; padding: 2px 8px; border-radius: 10px;
+    background: #e8f5ec; color: #1a4d3e; font-weight: 600; margin-left: 6px;
+  }
+  .badge.warn { background: #fdf1e0; color: #8a5a1a; }
+  .stops { color: #6b6b6b; }
+  .notes-box {
+    background: #fff; border: 1px solid #eee; border-radius: 10px; padding: 16px 20px;
+    font-size: 12.5px; color: #555; line-height: 1.6; margin-top: 8px;
+  }
+  .notes-box h3 { font-size: 12.5px; margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.03em; color: #888; }
+  .unavail-note {
+    background: #fdf6ec; border: 1px solid #f0dcb8; border-radius: 10px;
+    padding: 12px 16px; font-size: 12.5px; color: #7a5a1e; margin-top: 10px; line-height: 1.5;
+  }
+  footer { margin-top: 30px; font-size: 11.5px; color: #999; }
+</style>
+</head>
+<body>
+
+<h1>Sydney → Istanbul Family Flight Tracker</h1>
+<p class="sub">2 adults + 4 children (ages 5–11) · Economy · Round trip · Refreshed automatically</p>
+
+<div class="meta">
+  <span>Last checked: <b id="last-checked">13 Aug 2026</b></span>
+  <span>Source: <b>Google Flights</b></span>
+  <span>Passengers: <b>2 adults, 4 children</b></span>
+  <span>Cabin: <b>Economy</b></span>
+</div>
+
+<div class="best-card">
+  <div>
+    <div class="label">Cheapest option found so far</div>
+    <div class="price">A$7,401</div>
+    <div class="route">24 Mar – 23 Apr 2027 · 30 days · Sichuan Airlines via Chengdu (1 stop)</div>
+  </div>
+  <div class="tag">Term 1 · window #2</div>
+</div>
+
+<div class="term-block">
+  <div class="term-header">
+    <h2>Term 1 — NSW school holidays 12–23 Apr 2027</h2>
+    <span class="dates">4 candidate windows, all fully covering the holiday period</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Window</th>
+        <th>Depart</th>
+        <th>Return</th>
+        <th>Length</th>
+        <th>Price (6 pax)</th>
+        <th>Airline</th>
+        <th>Stops</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>#1 — slack before</td>
+        <td>29 Mar 2027</td>
+        <td>23 Apr 2027</td>
+        <td>25 days</td>
+        <td class="price-cell">A$8,567</td>
+        <td>Virgin Australia / Qatar Airways</td>
+        <td class="stops">1 stop (Doha)</td>
+        <td>Arrives SAW</td>
+      </tr>
+      <tr class="cheapest">
+        <td>#2 — slack before <span class="badge">Cheapest</span></td>
+        <td>24 Mar 2027</td>
+        <td>23 Apr 2027</td>
+        <td>30 days</td>
+        <td class="price-cell">A$7,401</td>
+        <td>Sichuan Airlines</td>
+        <td class="stops">1 stop (Chengdu)</td>
+        <td>~20h layover in Chengdu <span class="badge warn">Check layover</span></td>
+      </tr>
+      <tr>
+        <td>#3 — slack after</td>
+        <td>12 Apr 2027</td>
+        <td>7 May 2027</td>
+        <td>25 days</td>
+        <td class="price-cell">A$7,664</td>
+        <td>Etihad</td>
+        <td class="stops">1 stop (Abu Dhabi)</td>
+        <td>~22h45m total travel</td>
+      </tr>
+      <tr>
+        <td>#4 — split slack</td>
+        <td>3 Apr 2027</td>
+        <td>3 May 2027</td>
+        <td>30 days</td>
+        <td class="price-cell">A$8,090</td>
+        <td>Sichuan Airlines</td>
+        <td class="stops">1 stop (Chengdu)</td>
+        <td>~20h layover in Chengdu <span class="badge warn">Check layover</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="term-block">
+  <div class="term-header">
+    <h2>Term 2 — NSW school holidays 5–17 Jul 2027</h2>
+    <span class="dates">4 candidate windows, all fully covering the holiday period</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Window</th>
+        <th>Depart</th>
+        <th>Return</th>
+        <th>Length</th>
+        <th>Price (6 pax)</th>
+        <th>Airline</th>
+        <th>Stops</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="unavailable">
+        <td>#5 — slack before</td>
+        <td>22 Jun 2027</td>
+        <td>17 Jul 2027</td>
+        <td>25 days</td>
+        <td class="price-cell">—</td>
+        <td>—</td>
+        <td class="stops">—</td>
+        <td>Not yet bookable</td>
+      </tr>
+      <tr class="unavailable">
+        <td>#6 — slack before</td>
+        <td>17 Jun 2027</td>
+        <td>17 Jul 2027</td>
+        <td>30 days</td>
+        <td class="price-cell">—</td>
+        <td>—</td>
+        <td class="stops">—</td>
+        <td>Not yet bookable</td>
+      </tr>
+      <tr class="unavailable">
+        <td>#7 — slack after</td>
+        <td>5 Jul 2027</td>
+        <td>30 Jul 2027</td>
+        <td>25 days</td>
+        <td class="price-cell">—</td>
+        <td>—</td>
+        <td class="stops">—</td>
+        <td>Not yet bookable</td>
+      </tr>
+      <tr class="unavailable">
+        <td>#8 — split slack</td>
+        <td>26 Jun 2027</td>
+        <td>26 Jul 2027</td>
+        <td>30 days</td>
+        <td class="price-cell">—</td>
+        <td>—</td>
+        <td class="stops">—</td>
+        <td>Not yet bookable</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="unavail-note">
+    Google Flights only prices itineraries roughly 11 months out, and every Term 2 return date is past that horizon as of the last check. These 4 rows will populate automatically once fares open up (expected around <b>Aug–Sep 2026</b>). In the meantime, Term 1 fares (A$7,400–8,600 for similar routing — Qatar/Virgin via Doha, Etihad via Abu Dhabi, Sichuan via Chengdu) are a reasonable proxy for budgeting.
+  </div>
+</div>
+
+<div class="notes-box">
+  <h3>Assumptions &amp; caveats</h3>
+  Children's ages assumed as 6, 8, 9, 11 (representative of your 5–11 range) — most airlines apply the same child fare across ages 2–11, so this shouldn't materially change price. Prices are the cheapest itinerary Google Flights shows at time of check, taxes/fees included, checked bags not included. Fares fluctuate — treat this as a snapshot, not a locked-in rate. All 8 windows are constructed so the school holiday block is fully contained within the trip, with "slack" (extra days) placed before departure, after return, or split, per your preference that either is fine.
+</div>
+
+<footer>
+  Sydney → Istanbul family flight tracker · Auto-refreshes daily via scheduled task · Built for Erhan
+</footer>
+
+</body>
+</html>
