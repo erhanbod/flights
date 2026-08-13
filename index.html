@@ -2,100 +2,207 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sydney → Istanbul Family Flight Tracker</title>
 <style>
-  :root { color-scheme: light; }
+  :root {
+    color-scheme: light;
+    --ink: #1c2321;
+    --muted: #6b7370;
+    --faint: #9aa19e;
+    --paper: #faf7f2;
+    --card: #ffffff;
+    --line: #ebe6dd;
+    --teal-900: #123a34;
+    --teal-700: #1f5c52;
+    --teal-500: #2f8577;
+    --teal-100: #e4f0ec;
+    --amber-600: #a8641c;
+    --amber-100: #fbf0de;
+    --shadow: 0 1px 2px rgba(28,35,33,0.04), 0 8px 24px rgba(28,35,33,0.06);
+  }
   * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    background: #f7f7f5;
-    color: #1a1a1a;
-    padding: 28px 32px 48px;
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
   }
-  h1 { font-size: 20px; margin: 0 0 4px; }
-  .sub { color: #6b6b6b; font-size: 13px; margin: 0 0 24px; }
-  .meta {
-    display: flex; gap: 18px; flex-wrap: wrap;
-    font-size: 12.5px; color: #6b6b6b; margin-bottom: 24px;
+  .wrap { max-width: 880px; margin: 0 auto; padding: 36px 24px 64px; }
+
+  header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 22px; }
+  header .icon {
+    flex: 0 0 auto; width: 40px; height: 40px; border-radius: 11px;
+    background: var(--teal-900); display: flex; align-items: center; justify-content: center;
   }
-  .meta span b { color: #1a1a1a; font-weight: 600; }
-  .best-card {
-    background: linear-gradient(135deg, #1a4d3e, #276350);
-    color: #fff;
-    border-radius: 12px;
-    padding: 20px 24px;
-    margin-bottom: 28px;
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+  header .icon svg { width: 20px; height: 20px; }
+  h1 { font-size: 21px; font-weight: 700; margin: 0 0 3px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 13.5px; margin: 0; }
+
+  .pillbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 26px; }
+  .pill {
+    font-size: 11.5px; color: var(--teal-700); background: var(--teal-100);
+    border-radius: 20px; padding: 5px 12px; font-weight: 600;
+    display: flex; align-items: center; gap: 5px;
   }
-  .best-card .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.75; margin-bottom: 6px; }
-  .best-card .price { font-size: 32px; font-weight: 700; }
-  .best-card .route { font-size: 13.5px; opacity: 0.9; margin-top: 4px; }
-  .best-card .tag {
-    background: rgba(255,255,255,0.15); border-radius: 20px; padding: 6px 14px; font-size: 12.5px;
+  .pill.muted { color: var(--muted); background: #f0ede6; }
+
+  .hero {
+    background: linear-gradient(150deg, var(--teal-900) 0%, var(--teal-700) 100%);
+    color: #fff; border-radius: 18px; padding: 26px 28px; margin-bottom: 32px;
+    position: relative; overflow: hidden;
+    box-shadow: var(--shadow);
   }
-  .term-block { margin-bottom: 30px; }
-  .term-header {
-    display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px;
+  .hero::after {
+    content: ""; position: absolute; right: -40px; top: -40px; width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 70%);
   }
-  .term-header h2 { font-size: 15px; margin: 0; }
-  .term-header .dates { font-size: 12.5px; color: #6b6b6b; }
-  table {
-    width: 100%; border-collapse: collapse; background: #fff;
-    border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-    font-size: 13px;
+  .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+  .hero .label {
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.09em; opacity: 0.7;
+    margin-bottom: 8px; font-weight: 600;
   }
-  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #eee; }
-  th { background: #fafaf8; font-weight: 600; color: #555; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.03em; }
-  tr:last-child td { border-bottom: none; }
-  tr.cheapest { background: #eefaf2; }
-  tr.unavailable td { color: #999; }
-  .price-cell { font-weight: 700; font-size: 14px; }
+  .hero .price { font-size: 38px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+  .hero .route { font-size: 13.5px; opacity: 0.88; margin-top: 8px; }
+  .hero .tag {
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 20px; padding: 6px 14px; font-size: 12px; font-weight: 600; white-space: nowrap;
+  }
+  .hero .route-line { display: flex; align-items: center; gap: 8px; margin-top: 14px; opacity: 0.85; }
+  .hero .route-line .dot { width: 5px; height: 5px; border-radius: 50%; background: #fff; }
+  .hero .route-line .line { flex: 1; max-width: 120px; height: 1px; background: rgba(255,255,255,0.35); position: relative; }
+  .hero .route-line svg { width: 13px; height: 13px; opacity: 0.9; }
+  .hero .route-line span.city { font-size: 11.5px; font-weight: 600; }
+
+  .term { margin-bottom: 34px; }
+  .term-header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; padding-left: 13px; position: relative; }
+  .term-header::before {
+    content: ""; position: absolute; left: 0; top: 2px; bottom: 2px; width: 3px; border-radius: 3px;
+    background: var(--teal-500);
+  }
+  .term-header h2 { font-size: 14.5px; margin: 0; font-weight: 700; }
+  .term-header .dates { font-size: 12px; color: var(--faint); }
+
+  .fare-table {
+    width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card);
+    border-radius: 14px; overflow: hidden; box-shadow: var(--shadow);
+    font-size: 13px; border: 1px solid var(--line);
+  }
+  .fare-table th, .fare-table td { text-align: left; padding: 12px 14px; }
+  .fare-table thead th {
+    background: #f6f3ed; font-weight: 600; color: var(--muted); font-size: 10.5px;
+    text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--line);
+  }
+  .fare-table tbody tr { border-bottom: 1px solid var(--line); }
+  .fare-table tbody tr:last-child { border-bottom: none; }
+  .fare-table tr.cheapest { background: var(--teal-100); }
+  .fare-table tr.unavailable { color: var(--faint); }
+  .fare-table tr.unavailable td { color: var(--faint); }
+
+  .window-name { font-weight: 600; }
+  .price-cell { font-weight: 800; font-size: 14.5px; letter-spacing: -0.01em; }
+  .airline-cell { display: flex; align-items: center; gap: 8px; }
+  .avatar {
+    flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; color: #fff;
+  }
   .badge {
-    display: inline-block; font-size: 10.5px; padding: 2px 8px; border-radius: 10px;
-    background: #e8f5ec; color: #1a4d3e; font-weight: 600; margin-left: 6px;
+    display: inline-block; font-size: 10px; padding: 3px 9px; border-radius: 20px;
+    background: var(--teal-500); color: #fff; font-weight: 700; margin-left: 6px;
+    text-transform: uppercase; letter-spacing: 0.04em;
   }
-  .badge.warn { background: #fdf1e0; color: #8a5a1a; }
-  .stops { color: #6b6b6b; }
-  .notes-box {
-    background: #fff; border: 1px solid #eee; border-radius: 10px; padding: 16px 20px;
-    font-size: 12.5px; color: #555; line-height: 1.6; margin-top: 8px;
+  .badge.warn { background: var(--amber-100); color: var(--amber-600); }
+  .badge.solo { margin-left: 0; }
+  .stops-pill {
+    display: inline-block; font-size: 11.5px; color: var(--muted); background: #f0ede6;
+    border-radius: 20px; padding: 3px 10px;
   }
-  .notes-box h3 { font-size: 12.5px; margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.03em; color: #888; }
+  .notes-cell { color: var(--muted); font-size: 12px; line-height: 1.5; max-width: 220px; }
+  .dash-cell { color: var(--faint); }
+
+  .info-box {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 16px 20px; font-size: 12.5px; color: var(--muted); line-height: 1.65; margin-top: 10px;
+  }
+  .info-box h3 {
+    font-size: 11px; margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--faint); font-weight: 700;
+  }
   .unavail-note {
-    background: #fdf6ec; border: 1px solid #f0dcb8; border-radius: 10px;
-    padding: 12px 16px; font-size: 12.5px; color: #7a5a1e; margin-top: 10px; line-height: 1.5;
+    background: var(--amber-100); border: 1px solid #ecd9b6; border-radius: 14px;
+    padding: 14px 18px; font-size: 12.5px; color: var(--amber-600); margin-top: 12px; line-height: 1.6;
   }
-  footer { margin-top: 30px; font-size: 11.5px; color: #999; }
+  .unavail-note b { color: #7a4d15; }
+
+  footer { margin-top: 34px; font-size: 11.5px; color: var(--faint); text-align: center; }
+
+  /* Responsive: collapse tables into cards on narrow screens */
+  @media (max-width: 640px) {
+    .wrap { padding: 24px 14px 48px; }
+    .hero .price { font-size: 30px; }
+    .fare-table thead { display: none; }
+    .fare-table, .fare-table tbody, .fare-table tr, .fare-table td { display: block; width: 100%; }
+    .fare-table tr { padding: 14px; border-bottom: 8px solid var(--paper); }
+    .fare-table td { padding: 4px 0; border: none; }
+    .fare-table td[data-label]::before {
+      content: attr(data-label); display: block; font-size: 10px; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--faint); font-weight: 700; margin-bottom: 2px;
+    }
+    .fare-table td.window-cell { padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+  }
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<h1>Sydney → Istanbul Family Flight Tracker</h1>
-<p class="sub">2 adults + 4 children (ages 5–11) · Economy · Round trip · Airline-direct fares only · Refreshed automatically</p>
-
-<div class="meta">
-  <span>Last checked: <b id="last-checked">13 Aug 2026</b></span>
-  <span>Source: <b>Google Flights (airline-direct booking option only)</b></span>
-  <span>Passengers: <b>2 adults, 4 children</b></span>
-  <span>Cabin: <b>Economy</b></span>
-</div>
-
-<div class="best-card">
-  <div>
-    <div class="label">Cheapest airline-direct option found so far</div>
-    <div class="price">A$7,931</div>
-    <div class="route">12 Apr – 7 May 2027 · 25 days · Etihad via Abu Dhabi (1 stop) · Direct via etihad.com</div>
+<header>
+  <div class="icon">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2.5 1.8V22l3.5-1 3.5 1v-1.2L12 19v-5.5l8 2.5z" fill="#fff"/>
+    </svg>
   </div>
-  <div class="tag">Term 1 · window #3</div>
+  <div>
+    <h1>Sydney → Istanbul Family Flight Tracker</h1>
+    <p class="sub">2 adults + 4 children (ages 5–11) · Economy · Round trip · Airline-direct fares only</p>
+  </div>
+</header>
+
+<div class="pillbar">
+  <span class="pill">Last checked: 13 Aug 2026</span>
+  <span class="pill muted">Source: Google Flights (airline-direct only)</span>
+  <span class="pill muted">6 travelers</span>
+  <span class="pill muted">Economy</span>
 </div>
 
-<div class="term-block">
+<div class="hero">
+  <div class="hero-top">
+    <div>
+      <div class="label">Cheapest airline-direct option so far</div>
+      <div class="price">A$7,931</div>
+      <div class="route">12 Apr – 7 May 2027 · 25 days · Etihad via Abu Dhabi (1 stop) · Direct via etihad.com</div>
+    </div>
+    <div class="tag">Term 1 · window #3</div>
+  </div>
+  <div class="route-line">
+    <span class="city">SYD</span>
+    <span class="dot"></span>
+    <span class="line"></span>
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2.5 1.8V22l3.5-1 3.5 1v-1.2L12 19v-5.5l8 2.5z" fill="#fff"/></svg>
+    <span class="line"></span>
+    <span class="dot"></span>
+    <span class="city">IST / SAW</span>
+  </div>
+</div>
+
+<div class="term">
   <div class="term-header">
     <h2>Term 1 — NSW school holidays 12–23 Apr 2027</h2>
     <span class="dates">4 candidate windows, all fully covering the holiday period</span>
   </div>
-  <table>
+  <table class="fare-table">
     <thead>
       <tr>
         <th>Window</th>
@@ -110,55 +217,55 @@
     </thead>
     <tbody>
       <tr>
-        <td>#1 — slack before</td>
-        <td>29 Mar 2027</td>
-        <td>23 Apr 2027</td>
-        <td>25 days</td>
-        <td class="price-cell">A$8,940</td>
-        <td>Qatar Airways (VA codeshare)</td>
-        <td class="stops">1 stop (Doha)</td>
-        <td>Direct via qatarairways.com · arrives SAW</td>
+        <td class="window-cell" data-label="Window"><span class="window-name">#1 — slack before</span></td>
+        <td data-label="Depart">29 Mar 2027</td>
+        <td data-label="Return">23 Apr 2027</td>
+        <td data-label="Length">25 days</td>
+        <td class="price-cell" data-label="Price">A$8,940</td>
+        <td data-label="Airline"><span class="airline-cell" data-airline="Qatar Airways">Qatar Airways (VA codeshare)</span></td>
+        <td data-label="Stops"><span class="stops-pill">1 stop (Doha)</span></td>
+        <td class="notes-cell" data-label="Notes">Direct via qatarairways.com · arrives SAW</td>
       </tr>
       <tr>
-        <td>#2 — slack before</td>
-        <td>24 Mar 2027</td>
-        <td>23 Apr 2027</td>
-        <td>30 days</td>
-        <td class="price-cell">A$9,603</td>
-        <td>Etihad</td>
-        <td class="stops">1 stop (Abu Dhabi)</td>
-        <td>Direct via etihad.com · cheapest itinerary overall (China Southern, ~A$8,690) had no airline-direct option, OTA-only</td>
+        <td class="window-cell" data-label="Window"><span class="window-name">#2 — slack before</span></td>
+        <td data-label="Depart">24 Mar 2027</td>
+        <td data-label="Return">23 Apr 2027</td>
+        <td data-label="Length">30 days</td>
+        <td class="price-cell" data-label="Price">A$9,603</td>
+        <td data-label="Airline"><span class="airline-cell" data-airline="Etihad">Etihad</span></td>
+        <td data-label="Stops"><span class="stops-pill">1 stop (Abu Dhabi)</span></td>
+        <td class="notes-cell" data-label="Notes">Direct via etihad.com · cheapest itinerary overall (China Southern, ~A$8,690) had no airline-direct option, OTA-only</td>
       </tr>
       <tr class="cheapest">
-        <td>#3 — slack after <span class="badge">Cheapest</span></td>
-        <td>12 Apr 2027</td>
-        <td>7 May 2027</td>
-        <td>25 days</td>
-        <td class="price-cell">A$7,931</td>
-        <td>Etihad</td>
-        <td class="stops">1 stop (Abu Dhabi)</td>
-        <td>Direct via etihad.com</td>
+        <td class="window-cell" data-label="Window"><span class="window-name">#3 — slack after</span><span class="badge">Cheapest</span></td>
+        <td data-label="Depart">12 Apr 2027</td>
+        <td data-label="Return">7 May 2027</td>
+        <td data-label="Length">25 days</td>
+        <td class="price-cell" data-label="Price">A$7,931</td>
+        <td data-label="Airline"><span class="airline-cell" data-airline="Etihad">Etihad</span></td>
+        <td data-label="Stops"><span class="stops-pill">1 stop (Abu Dhabi)</span></td>
+        <td class="notes-cell" data-label="Notes">Direct via etihad.com</td>
       </tr>
       <tr>
-        <td>#4 — split slack</td>
-        <td>3 Apr 2027</td>
-        <td>3 May 2027</td>
-        <td>30 days</td>
-        <td class="price-cell">A$9,959</td>
-        <td>China Southern</td>
-        <td class="stops">1 stop (Guangzhou)</td>
-        <td>Direct via China Southern's own site</td>
+        <td class="window-cell" data-label="Window"><span class="window-name">#4 — split slack</span></td>
+        <td data-label="Depart">3 Apr 2027</td>
+        <td data-label="Return">3 May 2027</td>
+        <td data-label="Length">30 days</td>
+        <td class="price-cell" data-label="Price">A$9,959</td>
+        <td data-label="Airline"><span class="airline-cell" data-airline="China Southern">China Southern</span></td>
+        <td data-label="Stops"><span class="stops-pill">1 stop (Guangzhou)</span></td>
+        <td class="notes-cell" data-label="Notes">Direct via China Southern's own site</td>
       </tr>
     </tbody>
   </table>
 </div>
 
-<div class="term-block">
+<div class="term">
   <div class="term-header">
     <h2>Term 2 — NSW school holidays 5–17 Jul 2027</h2>
     <span class="dates">4 candidate windows, all fully covering the holiday period</span>
   </div>
-  <table>
+  <table class="fare-table">
     <thead>
       <tr>
         <th>Window</th>
@@ -173,44 +280,44 @@
     </thead>
     <tbody>
       <tr class="unavailable">
-        <td>#5 — slack before</td>
-        <td>22 Jun 2027</td>
-        <td>17 Jul 2027</td>
-        <td>25 days</td>
-        <td class="price-cell">—</td>
-        <td>—</td>
-        <td class="stops">—</td>
-        <td>Not yet bookable</td>
+        <td class="window-cell" data-label="Window"><span class="window-name">#5 — slack before</span></td>
+        <td data-label="Depart">22 Jun 2027</td>
+        <td data-label="Return">17 Jul 2027</td>
+        <td data-label="Length">25 days</td>
+        <td class="price-cell dash-cell" data-label="Price">—</td>
+        <td data-label="Airline" class="dash-cell">—</td>
+        <td data-label="Stops" class="dash-cell">—</td>
+        <td class="notes-cell" data-label="Notes">Not yet bookable</td>
       </tr>
       <tr class="unavailable">
-        <td>#6 — slack before</td>
-        <td>17 Jun 2027</td>
-        <td>17 Jul 2027</td>
-        <td>30 days</td>
-        <td class="price-cell">—</td>
-        <td>—</td>
-        <td class="stops">—</td>
-        <td>Not yet bookable</td>
+        <td class="window-cell" data-label="Window"><span class="window-name">#6 — slack before</span></td>
+        <td data-label="Depart">17 Jun 2027</td>
+        <td data-label="Return">17 Jul 2027</td>
+        <td data-label="Length">30 days</td>
+        <td class="price-cell dash-cell" data-label="Price">—</td>
+        <td data-label="Airline" class="dash-cell">—</td>
+        <td data-label="Stops" class="dash-cell">—</td>
+        <td class="notes-cell" data-label="Notes">Not yet bookable</td>
       </tr>
       <tr class="unavailable">
-        <td>#7 — slack after</td>
-        <td>5 Jul 2027</td>
-        <td>30 Jul 2027</td>
-        <td>25 days</td>
-        <td class="price-cell">—</td>
-        <td>—</td>
-        <td class="stops">—</td>
-        <td>Not yet bookable</td>
+        <td class="window-cell" data-label="Window"><span class="window-name">#7 — slack after</span></td>
+        <td data-label="Depart">5 Jul 2027</td>
+        <td data-label="Return">30 Jul 2027</td>
+        <td data-label="Length">25 days</td>
+        <td class="price-cell dash-cell" data-label="Price">—</td>
+        <td data-label="Airline" class="dash-cell">—</td>
+        <td data-label="Stops" class="dash-cell">—</td>
+        <td class="notes-cell" data-label="Notes">Not yet bookable</td>
       </tr>
       <tr class="unavailable">
-        <td>#8 — split slack</td>
-        <td>26 Jun 2027</td>
-        <td>26 Jul 2027</td>
-        <td>30 days</td>
-        <td class="price-cell">—</td>
-        <td>—</td>
-        <td class="stops">—</td>
-        <td>Not yet bookable</td>
+        <td class="window-cell" data-label="Window"><span class="window-name">#8 — split slack</span></td>
+        <td data-label="Depart">26 Jun 2027</td>
+        <td data-label="Return">26 Jul 2027</td>
+        <td data-label="Length">30 days</td>
+        <td class="price-cell dash-cell" data-label="Price">—</td>
+        <td data-label="Airline" class="dash-cell">—</td>
+        <td data-label="Stops" class="dash-cell">—</td>
+        <td class="notes-cell" data-label="Notes">Not yet bookable</td>
       </tr>
     </tbody>
   </table>
@@ -219,14 +326,40 @@
   </div>
 </div>
 
-<div class="notes-box">
+<div class="info-box">
   <h3>Assumptions &amp; caveats</h3>
-  All prices shown are airline-direct fares only (verified via Google Flights' "Booking options" panel matching the operating airline's own site) — third-party/OTA-only fares are excluded even when cheaper, since third-party booking risk isn't acceptable here. Children's ages assumed as 6, 8, 9, 11 (representative of your 5–11 range) — most airlines apply the same child fare across ages 2–11, so this shouldn't materially change price. Prices include taxes/fees, checked bags not included. Fares fluctuate — treat this as a snapshot, not a locked-in rate. All 8 windows are constructed so the school holiday block is fully contained within the trip, with "slack" (extra days) placed before departure, after return, or split, per your preference that either is fine.
+  All prices shown are airline-direct fares only (verified via Google Flights' "Booking options" panel matching the operating airline's own site) — third-party/OTA-only fares are excluded even when cheaper, since third-party booking risk isn't acceptable here. Children's ages assumed as 6, 8, 9, 11 (representative of your 5–11 range) — most airlines apply the same child fare across ages 2–11, so this shouldn't materially change price. Prices include taxes/fees, checked bags not included. Fares fluctuate — treat this as a snapshot, not a locked-in rate. All 8 windows are constructed so the school holiday block is fully contained within the trip, with "slack" (extra days) placed before departure, after return, or split.
 </div>
 
-<footer>
-  Sydney → Istanbul family flight tracker · Airline-direct fares only · Auto-refreshes daily via scheduled task · Built for Erhan
-</footer>
+<footer>Sydney → Istanbul family flight tracker · Airline-direct fares only · Auto-refreshes daily · Built for Erhan</footer>
+
+</div>
+
+<script>
+(function () {
+  var palette = ['#1f5c52', '#a8641c', '#3d5a80', '#7b4b94', '#b3541e', '#2f8577', '#5c4b8a'];
+  function hash(str) {
+    var h = 0;
+    for (var i = 0; i < str.length; i++) { h = (h * 31 + str.charCodeAt(i)) >>> 0; }
+    return h;
+  }
+  function initials(name) {
+    var words = name.replace(/\(.*?\)/g, '').trim().split(/\s+/).filter(Boolean);
+    if (words.length === 0) return '?';
+    if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+    return (words[0][0] + words[1][0]).toUpperCase();
+  }
+  document.querySelectorAll('.airline-cell[data-airline]').forEach(function (el) {
+    var name = el.getAttribute('data-airline');
+    var color = palette[hash(name) % palette.length];
+    var av = document.createElement('span');
+    av.className = 'avatar';
+    av.style.background = color;
+    av.textContent = initials(name);
+    el.insertBefore(av, el.firstChild);
+  });
+})();
+</script>
 
 </body>
 </html>
